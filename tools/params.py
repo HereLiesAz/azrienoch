@@ -221,6 +221,21 @@ DEFAULT_LOCATION = (WGHT_DEFAULT, WDTH_DEFAULT, SERF_DEFAULT, GRAD_DEFAULT)
 # into an `InstanceDescriptor`, so only Regular ever showed up outside
 # a raw axis-slider view).
 WGHT_NAMES = {WGHT_MIN: "Thin", WGHT_DEFAULT: "Regular", WGHT_MAX: "Black"}
+# fvar named instances are not limited to the master weights: every
+# standard CSS/OpenType weight from Thin to Black gets one (at every
+# width, serif and grade stop), interpolated from the three wght
+# masters. The 100/400/900 names above stay the STAT-label stops.
+INSTANCE_WGHT_NAMES = {
+    100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Medium",
+    600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black",
+}
+INSTANCE_GRID = [
+    (wght, wdth, serf, grad)
+    for wght in INSTANCE_WGHT_NAMES
+    for wdth in WDTH_SAMPLES
+    for serf in SERF_SAMPLES
+    for grad in GRAD_SAMPLES
+]
 WDTH_NAMES = {WDTH_MAX: "Normal", WDTH_CONDENSED: "Condensed", WDTH_MONO: "Mono"}
 SERF_NAMES = {SERF_MIN: "Sans", SERF_MAX: "Slab"}
 # The default grade doesn't add a word to the instance name at all (not
@@ -246,7 +261,7 @@ def instance_style_name(wght: int, wdth: int, serf: int, grad: int = GRAD_DEFAUL
         parts.append(WDTH_NAMES[wdth])
     if serf != SERF_DEFAULT:
         parts.append(SERF_NAMES[serf])
-    parts.append(WGHT_NAMES[wght])
+    parts.append(INSTANCE_WGHT_NAMES.get(wght) or WGHT_NAMES[wght])
     if grad != GRAD_DEFAULT:
         parts.append(GRAD_NAMES[grad])
     return " ".join(parts)

@@ -29,3 +29,14 @@ slant axis to begin with -- there's nothing to trim or fix at a
 default, unlike a donor that ships them natively. A genuine italic
 would need redrawn letterforms (different 'a'/'e'/'f' constructions,
 not just a shear), which is out of scope here. Azrienoch has no italic.
+
+## Named instances and OpenType features
+
+Named instances (162) cover every weight 100-900 in steps of 100
+(Thin, ExtraLight, Light, Regular, Medium, SemiBold, Bold, ExtraBold,
+Black) at each width (Normal, Condensed, Mono), serif setting (Sans,
+Slab) and grade (low, default, high). `tools/validate_build.py` checks
+the count, the weights and that both `SERF` stops are covered.
+
+GSUB carries `tnum` (the fullwidth digits U+FF10-FF19, Jost's tabular
+set) and `pnum` (back to the default proportional digits).

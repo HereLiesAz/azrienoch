@@ -40,17 +40,35 @@ def check_fvar(errors):
         got = axes.get(tag)
         if got != exp:
             _fail(f"fvar axis {tag}: expected {exp}, got {got}", errors)
-    # Every master grid point gets its own fvar named instance (see
+    # Every INSTANCE_GRID point (every weight 100-900 at each width, serif
+    # and grade stop) gets its own fvar named instance (see
     # designspace_build.py's own comment on why).
-    expected_instances = len(P.MASTER_GRID)
+    expected_instances = len(P.INSTANCE_GRID)
     got_instances = len(font["fvar"].instances)
     if got_instances != expected_instances:
         _fail(
-            f"fvar named instances: expected {expected_instances} (one per master), "
+            f"fvar named instances: expected {expected_instances} (one per instance-grid point), "
             f"got {got_instances}",
             errors,
         )
+    got_weights = {i.coordinates["wght"] for i in font["fvar"].instances}
+    if got_weights != set(P.INSTANCE_WGHT_NAMES):
+        _fail(f"fvar instance weights: expected {sorted(P.INSTANCE_WGHT_NAMES)}, got {sorted(got_weights)}", errors)
+    got_serf = {i.coordinates["SERF"] for i in font["fvar"].instances}
+    if got_serf != {P.SERF_MIN, P.SERF_MAX}:
+        _fail(f"fvar instances must cover both sans and serif (SERF), got {sorted(got_serf)}", errors)
     return font
+
+
+def check_features(font, errors):
+    """tnum/pnum must survive the build: GSUB once vanished entirely."""
+    if "GSUB" not in font:
+        _fail("no GSUB table: OpenType features (tnum, pnum) are missing", errors)
+        return
+    tags = {r.FeatureTag for r in font["GSUB"].table.FeatureList.FeatureRecord}
+    for tag in ("tnum", "pnum"):
+        if tag not in tags:
+            _fail(f"GSUB feature {tag!r} missing (have {sorted(tags)})", errors)
 
 
 def check_glyph_sets_match(ufos, errors):
@@ -101,6 +119,7 @@ def main():
     check_topology_compatible(ufos, errors)
 
     font = check_fvar(errors)
+    check_features(font, errors)
     print(f"compiled font: {font['maxp'].numGlyphs} glyphs")
 
     if errors:

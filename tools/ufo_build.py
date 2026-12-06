@@ -271,6 +271,19 @@ def _serif_reference() -> dict[str, tuple[list[dict], dict[str, float]]]:
     return cache
 
 
+# Default digits are proportional (Jost's); the fullwidth digits U+FF10-FF19
+# are its tabular set. `tnum` swaps to them and `pnum` swaps back.
+_DIGITS = "zero one two three four five six seven eight nine".split()
+_FEATURES = (
+    "feature tnum {\n"
+    + "".join(f"    sub {d} by uniFF1{i};\n" for i, d in enumerate(_DIGITS))
+    + "} tnum;\n"
+    "feature pnum {\n"
+    + "".join(f"    sub uniFF1{i} by {d};\n" for i, d in enumerate(_DIGITS))
+    + "} pnum;\n"
+)
+
+
 def build_master_ufo(wght: int, wdth: int, serf: int, grad: int = 0) -> Path:
     mono = wdth == params.WDTH_MONO
     # The Mono master is the Condensed one, fitted into a fixed cell below.
@@ -329,6 +342,7 @@ def build_master_ufo(wght: int, wdth: int, serf: int, grad: int = 0) -> Path:
         for (left, right), value in final.items():
             font.kerning[(left, right)] = value
 
+    font.features.text = _FEATURES
     path = SOURCES_DIR / f"Azrienoch-{params.style_name(wght, wdth, serf, grad)}.ufo"
     font.save(path, overwrite=True)
     return path
