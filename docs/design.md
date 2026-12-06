@@ -90,11 +90,14 @@ fake the effect), but the specific property `GRAD` exists for -- text
 reads bolder/lighter without reflowing a layout measured against the
 un-graded widths -- holds exactly, by construction.
 
-Every master in the grid (`tools/params.py::MASTER_GRID`, 54 points:
-3 `wght` samples x 3 `wdth` x 2 `SERF` x 3 `GRAD`) is also an `fvar`
-named instance, with a proper STAT table axis-value label per stop, so
-a style picker lists every named style instead of only the implicit
-default.
+Every weight from Thin to Black (`tools/params.py::INSTANCE_GRID`, 162
+points: 9 `wght` stops of 100 x 3 `wdth` x 2 `SERF` x 3 `GRAD`) is an
+`fvar` named instance, with a proper STAT table axis-value label per
+stop, so a style picker lists every named style instead of only the
+implicit default. The 54 masters (`MASTER_GRID`) are the sources;
+the weights between them are interpolated. `SERF` is the sans/serif
+choice: every weight and width exists as both "Sans" (0) and "Slab"
+(100), in one file.
 
 ## Status
 

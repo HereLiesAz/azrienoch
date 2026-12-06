@@ -1,0 +1,24 @@
+feature tnum {
+    sub zero by uniFF10;
+    sub one by uniFF11;
+    sub two by uniFF12;
+    sub three by uniFF13;
+    sub four by uniFF14;
+    sub five by uniFF15;
+    sub six by uniFF16;
+    sub seven by uniFF17;
+    sub eight by uniFF18;
+    sub nine by uniFF19;
+} tnum;
+feature pnum {
+    sub uniFF10 by zero;
+    sub uniFF11 by one;
+    sub uniFF12 by two;
+    sub uniFF13 by three;
+    sub uniFF14 by four;
+    sub uniFF15 by five;
+    sub uniFF16 by six;
+    sub uniFF17 by seven;
+    sub uniFF18 by eight;
+    sub uniFF19 by nine;
+} pnum;

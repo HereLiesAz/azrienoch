@@ -88,13 +88,13 @@ def write_designspace(ufo_paths: list[Path]) -> Path:
             s.copyFeatures = True
         doc.addSource(s)
 
-        # Every master grid point is a real, deliberately-designed style,
-        # so every one of them gets an fvar named instance, not just the
-        # default location. Without this, the font's full Thin-to-Black,
-        # Normal-to-Condensed, Sans-to-Slab range still interpolates
-        # correctly, but no style picker outside a raw axis-slider view
-        # can reach any of it except the implicit default ("Regular") --
-        # a real bug caught early on: many real masters, one visible style.
+    # Every master grid point is a real, deliberately-designed style, and
+    # every standard weight (100-900 in steps of 100) is interpolated
+    # between the wght masters at each width/serif/grade stop, so every
+    # one of them gets an fvar named instance (params.INSTANCE_GRID).
+    # Without these, the font still interpolates its full range, but no
+    # style picker outside a raw axis-slider view can reach it.
+    for wght, wdth, serf, grad in params.INSTANCE_GRID:
         inst = InstanceDescriptor()
         inst.familyName = "Azrienoch"
         inst.styleName = params.instance_style_name(wght, wdth, serf, grad)

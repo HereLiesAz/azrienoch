@@ -14,6 +14,8 @@ The width axis runs down to a monospaced setting.
 | Serif | `SERF` | 0-100 | 0 |
 | Grade | `GRAD` | -50-50 | 0 |
 
+`SERF` is the sans/serif choice (0 Sans, 100 Slab). 162 named instances cover every weight
+100-900 at each width, serif and grade stop; `tnum`/`pnum` are the OpenType features.
 See [`docs/axes.md`](docs/axes.md) for the full account.
 
 ## Building
